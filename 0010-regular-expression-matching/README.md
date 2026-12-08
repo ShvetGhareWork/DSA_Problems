@@ -43,23 +43,4 @@
 	<li>It is guaranteed for each appearance of the character <code>&#39;*&#39;</code>, there will be a previous valid character to match.</li>
 </ul>
 
-
-
-3. Completed DP Table for s = "aab", p = "c*a*b"
-
-
-s \ p	"" (0)	c (1)	* (2)	a (3)	* (4)	b (5)
-"" (0)
-	T	F	T	F	T	F
-a (1)
-	F	F	F	T (↖)	T (↑)	F
-a (2)
-	F	F	F	F	T (↑)	F
-b (3)
-	F	F	F	F	F	T (↖)
-
-• At (1, 3) (s="a", p="c*a"): pc is 'a', sc is 'a'. Matches! Checks diagonal (0, 2) which is T \(\rightarrow \) T.
-• At (1, 4) (s="a", p="c*a*"): pc is '*', prev is 'a'. Zero occurrences (1, 2) is F, but one-or-more (0, 4) is T \(\rightarrow \) T.
-• At (2, 4) (s="aa", p="c*a*"): pc is '*', prev is 'a'. Matches sc='a', looks up at (1, 4) which is T \(\rightarrow \) T.
-• At (3, 5) (s="aab", p="c*a*b"): pc is 'b', sc is 'b'. Matches! Checks diagonal (2, 4) which is T \(\rightarrow \) T.
-The final answer is the bottom-right corner: dp[3][5] = true.
+<img width="862" height="732" alt="image" src="https://github.com/user-attachments/assets/3a766ee7-3798-47e7-be8e-7e0346dac547" />
